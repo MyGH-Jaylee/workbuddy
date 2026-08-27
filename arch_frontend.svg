@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540" width="680" height="540">
+<style>
+  svg { font-family: sans-serif; }
+  .bg { fill:#ffffff; }
+  .title { font-size:15px; font-weight:700; fill:#0F172A; }
+  .grpbox { fill:#F8FAFC; stroke:#CBD5E1; stroke-width:1.2; }
+  .grptitle { fill:#0F172A; font-size:11px; font-weight:700; }
+  .layert { fill:#0F172A; font-size:11px; font-weight:700; }
+  .chip { fill:#EFF6FF; stroke:#2563EB; stroke-width:1; }
+  .chipt { fill:#1E3A8A; font-size:9.5px; }
+  .extbox { fill:#ECFDF5; stroke:#059669; stroke-width:1.2; }
+  .extt { fill:#065F46; font-size:10px; font-weight:700; }
+  .edge { fill:none; stroke:#64748B; stroke-width:1.6; }
+  .elabel { fill:#475569; font-size:9px; font-weight:600; }
+</style>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,3 L0,6 Z" fill="#64748B"/></marker></defs>
+<text class="title" x="18" y="14">图 2-2　前台系统模块图（企业官网 SPA）</text>
+
+<rect class="grpbox" x="18" y="24" width="470" height="500" rx="10"/>
+<text class="grptitle" x="30" y="44">前台官网 SPA　React 18 + Vite + Tailwind + TypeScript</text>
+
+<!-- 全局框架 -->
+<text class="layert" x="30" y="70">▸ 全局框架</text>
+<rect class="chip" x="30" y="80" width="446" height="18" rx="5"/><text class="chipt" x="38" y="93">顶部导航（5 项 + 二级下拉）</text>
+<rect class="chip" x="30" y="101" width="446" height="18" rx="5"/><text class="chipt" x="38" y="114">语言切换（中 / EN）</text>
+<rect class="chip" x="30" y="122" width="446" height="18" rx="5"/><text class="chipt" x="38" y="135">全站搜索浮层（产品 / 案例 / 新闻）</text>
+<rect class="chip" x="30" y="143" width="446" height="18" rx="5"/><text class="chipt" x="38" y="156">页脚（版权 / 备案 / 友情链接）</text>
+
+<!-- 内容展示 -->
+<text class="layert" x="30" y="186">▸ 内容展示</text>
+<rect class="chip" x="30" y="196" width="446" height="18" rx="5"/><text class="chipt" x="38" y="209">首页（Hero / 推荐产品 / 精选）</text>
+<rect class="chip" x="30" y="217" width="446" height="18" rx="5"/><text class="chipt" x="38" y="230">产品中心（分类 + 品牌筛选 / 排序）</text>
+<rect class="chip" x="30" y="238" width="446" height="18" rx="5"/><text class="chipt" x="38" y="251">产品详情（规格表 / 图集 / 咨询）</text>
+<rect class="chip" x="30" y="259" width="446" height="18" rx="5"/><text class="chipt" x="38" y="272">新案例展示</text>
+<rect class="chip" x="30" y="280" width="446" height="18" rx="5"/><text class="chipt" x="38" y="293">新闻（企业新闻 / 行业资讯）</text>
+
+<!-- 转化 / 留资 -->
+<text class="layert" x="30" y="322">▸ 转化 / 留资</text>
+<rect class="chip" x="30" y="332" width="446" height="18" rx="5"/><text class="chipt" x="38" y="345">招聘入口（社会招聘 / 校园招聘）</text>
+<rect class="chip" x="30" y="353" width="446" height="18" rx="5"/><text class="chipt" x="38" y="366">职位详情 + 在线投递（简历上传）</text>
+<rect class="chip" x="30" y="374" width="446" height="18" rx="5"/><text class="chipt" x="38" y="387">联系我们（询盘表单）</text>
+
+<!-- 基础设施 -->
+<text class="layert" x="30" y="416">▸ 基础设施</text>
+<rect class="chip" x="30" y="426" width="446" height="18" rx="5"/><text class="chipt" x="38" y="439">路由 React Router（视图切换）</text>
+<rect class="chip" x="30" y="447" width="446" height="18" rx="5"/><text class="chipt" x="38" y="460">状态 Zustand（业务态）</text>
+<rect class="chip" x="30" y="468" width="446" height="18" rx="5"/><text class="chipt" x="38" y="481">i18n react-i18next（UI 文案）</text>
+<rect class="chip" x="30" y="489" width="446" height="18" rx="5"/><text class="chipt" x="38" y="502">API Client（axios + 拦截器）</text>
+
+<!-- external -->
+<rect class="extbox" x="510" y="250" width="152" height="80" rx="8"/>
+<text class="extt" x="586" y="278" text-anchor="middle">FastAPI 后端</text>
+<text class="extt" x="586" y="296" text-anchor="middle">/api/v1</text>
+<text class="extt" x="586" y="314" text-anchor="middle">HTTPS + JSON</text>
+<path class="edge" d="M488,290 H508" marker-end="url(#ah)"/>
+<rect class="bg" x="490" y="278" width="34" height="12" rx="3"/><text class="elabel" x="494" y="287">调用</text>
+</svg>

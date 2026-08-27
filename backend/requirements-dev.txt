@@ -1,0 +1,4 @@
+# 开发/测试依赖（运行 verify_m3/m4、smoke_m2、test_unit 需要 httpx）。
+# 用法：pip install -r requirements-dev.txt（已包含运行时依赖）
+-r requirements.txt
+httpx>=0.27

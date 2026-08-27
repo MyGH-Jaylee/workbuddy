@@ -1,0 +1,42 @@
+# 依赖与构建产物
+node_modules/
+dist/
+*.local
+
+# Python
+backend/.venv/
+backend/.venv313/
+.venv/
+.venv313/
+.venv*/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# 运行时数据
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 编辑器 / 系统
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# 工作区/会话数据（非项目源码，不纳入版本控制）
+.workbuddy/
+
+# 嵌套的独立 git 仓库（如克隆的 workbuddy 仓库，避免 submodule 误处理）
+workbuddy/
+
+# 日志
+*.log

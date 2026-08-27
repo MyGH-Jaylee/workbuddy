@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>枢光 Hublit · 后台管理系统（高保真原型 v2）</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { brand:{50:'#eef4ff',100:'#dbe6ff',500:'#2563eb',600:'#1d4ed8',700:'#1e40af'}, glow:{400:'#22d3ee',500:'#06b6d4'}, ink:'#0f172a', sub:'#475569', ok:'#16a34a', warn:'#d97706', danger:'#dc2626', info:'#2563eb' },
+      fontFamily: { sans:['Inter','Sora','"PingFang SC"','"Microsoft YaHei"','system-ui','sans-serif'] },
+      boxShadow: { nav:'0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06)', card:'0 1px 3px rgba(15,23,42,.08)' },
+    } },
+  };
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter','Sora','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
+  .brand-grad{background:linear-gradient(135deg,#2563eb,#06b6d4)}
+  .focus-ring:focus-visible{outline:3px solid #06b6d4;outline-offset:2px;border-radius:6px}
+  .view{display:none}.view.active{display:block}
+  #drawer{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s}
+  #drawer.open{opacity:1;visibility:visible}
+  #drawerPanel{transform:translateX(100%);transition:transform .25s ease}
+  #drawer.open #drawerPanel{transform:translateX(0)}
+  #toast{opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s}
+  #toast.show{opacity:1;transform:translateY(0)}
+  .nav-item.active{background:#eef4ff;color:#1d4ed8}
+  .nav-item.active .nav-ico{color:#1d4ed8}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="bg-slate-50 text-ink antialiased">
+<div class="flex min-h-screen">
+
+  <!-- ============ 侧边栏 ============ -->
+  <aside class="hidden md:flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white">
+    <div class="flex h-16 items-center gap-2.5 border-b border-slate-200 px-5">
+      <span class="grid h-9 w-9 place-items-center rounded-xl brand-grad shadow-sm" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2" fill="white" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span>
+      <span class="leading-none"><span class="block text-[16px] font-bold tracking-tight">枢光 Hublit</span><span class="block text-[11px] font-semibold tracking-[0.15em] text-sub">ADMIN</span></span>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm" id="sideNav">
+      <p class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-400" data-zh="概览" data-en="Overview">概览</p>
+      <a data-view="dashboard" class="nav-item active flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13h7V4H4zM13 20h7v-9h-7zM13 4v5h7V4zM4 20h7v-4H4z"/></svg></span><span data-zh="概览看板" data-en="Dashboard">概览看板</span></a>
+
+      <p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400" data-zh="产品管理" data-en="Products">产品管理</p>
+      <a data-view="products" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><span data-zh="产品与分类" data-en="Products & Categories">产品与分类</span></a>
+      <a data-view="brands" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 21l-4.9 2.2.9-5.5-4-3.9 5.5-.8z"/></svg></span><span data-zh="品牌管理" data-en="Brands">品牌管理</span></a>
+
+      <p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400" data-zh="内容管理" data-en="CMS">内容管理</p>
+      <a data-view="news" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h8"/></svg></span><span data-zh="新闻管理" data-en="News">新闻管理</span></a>
+      <a data-view="cases" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><span data-zh="案例管理" data-en="Cases">案例管理</span></a>
+      <a data-view="pages" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg></span><span data-zh="页面管理" data-en="Pages">页面管理</span></a>
+      <a data-view="banners" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg></span><span data-zh="轮播图" data-en="Banners">轮播图</span></a>
+
+      <p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400" data-zh="线索管理" data-en="Leads">线索管理</p>
+      <a data-view="inquiries" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span><span data-zh="询盘管理" data-en="Inquiries">询盘管理</span></a>
+      <a data-view="jobs" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg></span><span data-zh="职位管理" data-en="Jobs">职位管理</span></a>
+      <a data-view="applications" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg></span><span data-zh="简历投递" data-en="Applications">简历投递</span></a>
+
+      <p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-slate-400" data-zh="系统" data-en="System">系统</p>
+      <a data-view="admins" class="nav-item flex items-center gap-3 rounded-lg px-3 py-2.5 text-sub hover:bg-slate-50 cursor-pointer"><span class="nav-ico text-sub"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/></svg></span><span data-zh="用户与权限" data-en="Users & Roles">用户与权限</span></a>
+    </nav>
+  </aside>
+
+  <!-- ============ 主区域 ============ -->
+  <div class="flex min-w-0 flex-1 flex-col">
+    <!-- 顶栏 -->
+    <header class="flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 sm:px-6">
+      <div class="flex items-center gap-2 text-sm">
+        <span class="text-sub" data-zh="后台" data-en="Admin">后台</span><span class="text-slate-300">/</span><span id="crumb" class="font-medium text-ink" data-zh="概览看板" data-en="Dashboard">概览看板</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="langToggle" class="focus-ring flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-sm font-medium text-sub hover:border-brand-500 hover:text-brand-600 cursor-pointer"><span class="text-brand-600 font-semibold" id="langLabel">中</span><span class="text-slate-300">/</span><span id="langLabelEn" class="text-sub">EN</span></button>
+        <div class="flex items-center gap-2 rounded-full bg-slate-100 py-1 pl-1 pr-3"><span class="grid h-7 w-7 place-items-center rounded-full brand-grad text-xs font-bold text-white">管</span><span class="text-sm font-medium">admin</span><span class="rounded bg-brand-50 px-1.5 py-0.5 text-[11px] text-brand-600" data-zh="超级管理员" data-en="Super Admin">超级管理员</span></div>
+      </div>
+    </header>
+
+    <!-- 无鉴权提示 -->
+    <div class="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800 sm:px-6">
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span data-zh="⚠ 本期后台无登录鉴权（PRD 风险项），生产环境需补 JWT 登录与 HTTPS。" data-en="⚠ No auth in this build (PRD risk). Production needs JWT login + HTTPS.">⚠ 本期后台无登录鉴权（PRD 风险项），生产环境需补 JWT 登录与 HTTPS。</span>
+    </div>
+
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+
+      <!-- 概览 -->
+      <section class="view active" id="view-dashboard">
+        <h1 class="text-2xl font-bold" data-zh="概览看板" data-en="Dashboard">概览看板</h1>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><p class="text-sm text-sub" data-zh="产品总数" data-en="Products">产品总数</p><p class="mt-1 text-3xl font-bold brand-text-grad">8</p></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><p class="text-sm text-sub" data-zh="未处理询盘" data-en="Open inquiries">未处理询盘</p><p class="mt-1 text-3xl font-bold brand-text-grad">3</p></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><p class="text-sm text-sub" data-zh="在招职位" data-en="Open jobs">在招职位</p><p class="mt-1 text-3xl font-bold brand-text-grad">5</p></div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card"><p class="text-sm text-sub" data-zh="简历投递" data-en="Applications">简历投递</p><p class="mt-1 text-3xl font-bold brand-text-grad">12</p></div>
+        </div>
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <h2 class="font-bold" data-zh="快速入口" data-en="Quick actions">快速入口</h2>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a data-view="products" class="nav-trigger rounded-lg bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700 cursor-pointer" data-zh="新增产品" data-en="New product">新增产品</a>
+            <a data-view="news" class="nav-trigger rounded-lg bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700 cursor-pointer" data-zh="发布新闻" data-en="Publish news">发布新闻</a>
+            <a data-view="jobs" class="nav-trigger rounded-lg bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700 cursor-pointer" data-zh="发布职位" data-en="Post job">发布职位</a>
+            <a data-view="inquiries" class="nav-trigger rounded-lg bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700 cursor-pointer" data-zh="处理询盘" data-en="Handle inquiries">处理询盘</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 产品与分类 -->
+      <section class="view" id="view-products">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-2xl font-bold" data-zh="产品与分类" data-en="Products & Categories">产品与分类</h1>
+          <button class="open-drawer rounded-lg brand-grad px-4 py-2.5 text-sm font-semibold text-white cursor-pointer hover:opacity-95 focus-ring" data-form="product" data-zh="新增产品" data-en="New Product">新增产品</button>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2 text-sm">
+          <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-sub" data-zh="分类：全部 / 智能手机 / 智能穿戴 / 网络与存储 …" data-en="Category: All / Phone / Wearable / Network …">分类：全部 / 智能手机 / 智能穿戴 / 网络与存储 …</span>
+        </div>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="ID" data-en="ID">ID</th><th class="px-4 py-3 font-medium" data-zh="名称" data-en="Name">名称</th><th class="px-4 py-3 font-medium" data-zh="品牌" data-en="Brand">品牌</th><th class="px-4 py-3 font-medium" data-zh="分类" data-en="Category">分类</th><th class="px-4 py-3 font-medium" data-zh="参考价" data-en="Price">参考价</th><th class="px-4 py-3 font-medium" data-zh="状态" data-en="Status">状态</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody id="tblProducts" class="divide-y divide-slate-100"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 品牌 -->
+      <section class="view" id="view-brands">
+        <h1 class="text-2xl font-bold" data-zh="品牌管理" data-en="Brands">品牌管理</h1>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="品牌" data-en="Brand">品牌</th><th class="px-4 py-3 font-medium" data-zh="类型" data-en="Type">类型</th><th class="px-4 py-3 font-medium" data-zh="产品数" data-en="Products">产品数</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody id="tblBrands" class="divide-y divide-slate-100"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 新闻 -->
+      <section class="view" id="view-news">
+        <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-2xl font-bold" data-zh="新闻管理" data-en="News">新闻管理</h1><button class="rounded-lg brand-grad px-4 py-2.5 text-sm font-semibold text-white cursor-pointer hover:opacity-95 focus-ring" data-zh="新增新闻" data-en="New News">新增新闻</button></div>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="标题" data-en="Title">标题</th><th class="px-4 py-3 font-medium" data-zh="分类" data-en="Category">分类</th><th class="px-4 py-3 font-medium" data-zh="日期" data-en="Date">日期</th><th class="px-4 py-3 font-medium" data-zh="状态" data-en="Status">状态</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody id="tblNews" class="divide-y divide-slate-100"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 案例 -->
+      <section class="view" id="view-cases">
+        <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-2xl font-bold" data-zh="案例管理" data-en="Cases">案例管理</h1><button class="rounded-lg brand-grad px-4 py-2.5 text-sm font-semibold text-white cursor-pointer hover:opacity-95 focus-ring" data-zh="新增案例" data-en="New Case">新增案例</button></div>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="标题" data-en="Title">标题</th><th class="px-4 py-3 font-medium" data-zh="标签" data-en="Tag">标签</th><th class="px-4 py-3 font-medium" data-zh="状态" data-en="Status">状态</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody id="tblCases" class="divide-y divide-slate-100"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 页面 -->
+      <section class="view" id="view-pages">
+        <h1 class="text-2xl font-bold" data-zh="页面管理" data-en="Pages">页面管理</h1>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="页面" data-en="Page">页面</th><th class="px-4 py-3 font-medium" data-zh="标识" data-en="Slug">标识</th><th class="px-4 py-3 font-medium" data-zh="更新时间" data-en="Updated">更新时间</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="px-4 py-3" data-zh="关于枢光" data-en="About Hublit">关于枢光</td><td class="px-4 py-3 text-sub">about</td><td class="px-4 py-3 text-sub">2026-08-25</td><td class="px-4 py-3 text-brand-600 cursor-pointer" data-zh="编辑" data-en="Edit">编辑</td></tr>
+            <tr><td class="px-4 py-3" data-zh="品牌介绍" data-en="Brands">品牌介绍</td><td class="px-4 py-3 text-sub">brand</td><td class="px-4 py-3 text-sub">2026-08-22</td><td class="px-4 py-3 text-brand-600 cursor-pointer" data-zh="编辑" data-en="Edit">编辑</td></tr>
+            <tr><td class="px-4 py-3" data-zh="联系我们" data-en="Contact Us">联系我们</td><td class="px-4 py-3 text-sub">contact</td><td class="px-4 py-3 text-sub">2026-08-20</td><td class="px-4 py-3 text-brand-600 cursor-pointer" data-zh="编辑" data-en="Edit">编辑</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <!-- 轮播图 -->
+      <section class="view" id="view-banners">
+        <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-2xl font-bold" data-zh="轮播图" data-en="Banners">轮播图</h1><button class="rounded-lg brand-grad px-4 py-2.5 text-sm font-semibold text-white cursor-pointer hover:opacity-95 focus-ring" data-zh="新增轮播" data-en="New Banner">新增轮播</button></div>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="tblBanners"></div>
+      </section>
+
+      <!-- 询盘 -->
+      <section class="view" id="view-inquiries">
+        <h1 class="text-2xl font-bold" data-zh="询盘管理" data-en="Inquiries">询盘管理</h1>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="姓名" data-en="Name">姓名</th><th class="px-4 py-3 font-medium" data-zh="公司" data-en="Company">公司</th><th class="px-4 py-3 font-medium" data-zh="类型" data-en="Type">类型</th><th class="px-4 py-3 font-medium" data-zh="电话" data-en="Phone">电话</th><th class="px-4 py-3 font-medium" data-zh="时间" data-en="Time">时间</th><th class="px-4 py-3 font-medium" data-zh="状态" data-en="Status">状态</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody id="tblInquiries" class="divide-y divide-slate-100"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 职位 -->
+      <section class="view" id="view-jobs">
+        <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-2xl font-bold" data-zh="职位管理" data-en="Jobs">职位管理</h1><button class="open-drawer rounded-lg brand-grad px-4 py-2.5 text-sm font-semibold text-white cursor-pointer hover:opacity-95 focus-ring" data-form="job" data-zh="新增职位" data-en="New Job">新增职位</button></div>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="职位" data-en="Title">职位</th><th class="px-4 py-3 font-medium" data-zh="类型" data-en="Type">类型</th><th class="px-4 py-3 font-medium" data-zh="部门" data-en="Dept">部门</th><th class="px-4 py-3 font-medium" data-zh="状态" data-en="Status">状态</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody id="tblJobs" class="divide-y divide-slate-100"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 简历投递 -->
+      <section class="view" id="view-applications">
+        <h1 class="text-2xl font-bold" data-zh="简历投递" data-en="Applications">简历投递</h1>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="申请人" data-en="Applicant">申请人</th><th class="px-4 py-3 font-medium" data-zh="应聘职位" data-en="Job">应聘职位</th><th class="px-4 py-3 font-medium" data-zh="电话" data-en="Phone">电话</th><th class="px-4 py-3 font-medium" data-zh="简历" data-en="Resume">简历</th><th class="px-4 py-3 font-medium" data-zh="状态" data-en="Status">状态</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody id="tblApps" class="divide-y divide-slate-100"></tbody></table>
+        </div>
+      </section>
+
+      <!-- 用户与权限 -->
+      <section class="view" id="view-admins">
+        <div class="flex flex-wrap items-center justify-between gap-3"><h1 class="text-2xl font-bold" data-zh="用户与权限" data-en="Users & Roles">用户与权限</h1><button class="rounded-lg brand-grad px-4 py-2.5 text-sm font-semibold text-white cursor-pointer hover:opacity-95 focus-ring" data-zh="新增管理员" data-en="New Admin">新增管理员</button></div>
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <table class="w-full text-sm"><thead class="bg-slate-50 text-left text-sub"><tr><th class="px-4 py-3 font-medium" data-zh="用户名" data-en="Username">用户名</th><th class="px-4 py-3 font-medium" data-zh="显示名" data-en="Display">显示名</th><th class="px-4 py-3 font-medium" data-zh="角色" data-en="Role">角色</th><th class="px-4 py-3 font-medium" data-zh="状态" data-en="Status">状态</th><th class="px-4 py-3 font-medium" data-zh="操作" data-en="Actions">操作</th></tr></thead>
+          <tbody id="tblAdmins" class="divide-y divide-slate-100"></tbody></table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ 抽屉（表单/详情） ============ -->
+<div id="drawer" class="fixed inset-0 z-[60] flex justify-end bg-ink/40">
+  <div id="drawerPanel" class="flex h-full w-full max-w-md flex-col bg-white shadow-nav">
+    <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4"><h2 id="drawerTitle" class="text-lg font-bold">—</h2><button id="drawerClose" class="focus-ring grid h-9 w-9 place-items-center rounded-lg text-ink hover:bg-slate-100 cursor-pointer"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="drawerBody" class="flex-1 overflow-y-auto px-5 py-4 space-y-4"></div>
+    <div class="border-t border-slate-200 px-5 py-4 flex gap-3"><button id="drawerSave" class="flex-1 rounded-lg brand-grad px-4 py-2.5 text-sm font-semibold text-white cursor-pointer hover:opacity-95 focus-ring" data-zh="保存" data-en="Save">保存</button><button id="drawerCancel" class="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-sub cursor-pointer hover:bg-slate-50 focus-ring" data-zh="取消" data-en="Cancel">取消</button></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-lg bg-ink px-4 py-2.5 text-sm text-white shadow-nav">OK</div>
+
+<script>
+let lang='zh';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function t(o){return lang==='zh'?o.zh:o.en;}
+
+/* 状态标签 */
+function tag(status){
+  const map={published:['已发布','Published','bg-ok/10 text-ok'],draft:['草稿','Draft','bg-slate-100 text-sub'],pending:['未处理','Pending','bg-warn/10 text-warn'],done:['已处理','Done','bg-ok/10 text-ok'],active:['启用','Active','bg-ok/10 text-ok'],down:['已下架','Offline','bg-slate-100 text-sub']};
+  const m=map[status]||['-','-','bg-slate-100 text-sub'];
+  return `<span class="rounded px-2 py-0.5 text-xs font-medium ${m[2]}">${lang==='zh'?m[0]:m[1]}</span>`;
+}
+const act=(zh,en)=>`<span class="text-brand-600 cursor-pointer hover:underline mr-3" data-zh="${zh}" data-en="${en}">${lang==='zh'?zh:en}</span>`;
+
+/* 数据 */
+const BRANDS=[{zh:'枢光',en:'Hublit',own:true,n:5},{zh:'三星',en:'Samsung',own:false,n:1},{zh:'罗技',en:'Logitech',own:false,n:1},{zh:'索尼',en:'Sony',own:false,n:1}];
+const PRODUCTS=[{id:1,name_zh:'枢光 X1 Pro 智能手机',name_en:'Hublit X1 Pro',brand:'枢光',cat_zh:'智能手机/平板',cat_en:'Phone/Tablet',price:3999,status:'published'},{id:2,name_zh:'枢光 Watch S 智能手表',name_en:'Hublit Watch S',brand:'枢光',cat_zh:'智能穿戴',cat_en:'Wearable',price:1299,status:'published'},{id:3,name_zh:'枢光 Buds 3 真无线耳机',name_en:'Hublit Buds 3',brand:'枢光',cat_zh:'影音娱乐',cat_en:'Audio',price:499,status:'published'},{id:4,name_zh:'三星 Galaxy Tab S9',name_en:'Samsung Galaxy Tab S9',brand:'三星',cat_zh:'智能手机/平板',cat_en:'Phone/Tablet',price:5299,status:'published'},{id:5,name_zh:'罗技 MX Keys 键盘',name_en:'Logitech MX Keys',brand:'罗技',cat_zh:'办公与外设',cat_en:'Office',price:799,status:'draft'},{id:6,name_zh:'枢光 Router AX6000',name_en:'Hublit Router AX6000',brand:'枢光',cat_zh:'网络与存储',cat_en:'Network',price:699,status:'published'},{id:7,name_zh:'索尼 WH-1000XM5',name_en:'Sony WH-1000XM5',brand:'索尼',cat_zh:'影音娱乐',cat_en:'Audio',price:2499,status:'published'},{id:8,name_zh:'枢光 Smart Plug',name_en:'Hublit Smart Plug',brand:'枢光',cat_zh:'智能家居 IoT',cat_en:'IoT',price:99,status:'draft'}];
+const NEWS=[{title_zh:'枢光发布 X1 Pro 旗舰手机',title_en:'Hublit launches X1 Pro',cat_zh:'企业新闻',cat_en:'Company',date:'2026-08-20',status:'published'},{title_zh:'枢光与生态伙伴达成合作',title_en:'Hublit partners',cat_zh:'企业新闻',cat_en:'Company',date:'2026-08-12',status:'published'},{title_zh:'2026 智能穿戴市场趋势',title_en:'2026 Wearables Trend',cat_zh:'行业资讯',cat_en:'Industry',date:'2026-08-05',status:'draft'},{title_zh:'AIoT 网关标准化进展',title_en:'AIoT Gateway Standard',cat_zh:'行业资讯',cat_en:'Industry',date:'2026-07-28',status:'published'}];
+const CASES=[{title_zh:'智能工厂组网方案',title_en:'Smart Factory Network',tag_zh:'制造',tag_en:'Mfg',status:'published'},{title_zh:'零售连锁 IoT 改造',title_en:'Retail IoT Upgrade',tag_zh:'零售',tag_en:'Retail',status:'published'},{title_zh:'园区智慧办公',title_en:'Campus Smart Office',tag_zh:'办公',tag_en:'Office',status:'draft'}];
+const INQ=[{name:'张伟',company:'XX 科技',type_zh:'一般咨询',type_en:'General',phone:'138****0001',time:'2026-08-26 10:20',status:'pending'},{name:'李娜',company:'YY 制造',type_zh:'招商加盟',type_en:'Franchise',phone:'139****0002',time:'2026-08-25 15:40',status:'pending'},{name:'王强',company:'—',type_zh:'一般咨询',type_en:'General',phone:'137****0003',time:'2026-08-24 09:10',status:'done'}];
+const JOBS=[{title_zh:'前端工程师',title_en:'Frontend Engineer',type_zh:'社会招聘',type_en:'Social',dept_zh:'研发部',dept_en:'R&D',status:'published'},{title_zh:'硬件测试工程师',title_en:'Hardware Test Engineer',type_zh:'社会招聘',type_en:'Social',dept_zh:'质量部',dept_en:'QA',status:'published'},{title_zh:'海外销售经理',title_en:'Overseas Sales Mgr',type_zh:'社会招聘',type_en:'Social',dept_zh:'销售部',dept_en:'Sales',status:'down'},{title_zh:'2026 产品培训生',title_en:'2026 Product Trainee',type_zh:'校园招聘',type_en:'Campus',dept_zh:'产品部',dept_en:'Product',status:'published'},{title_zh:'嵌入式软件工程师',title_en:'Embedded SW Engineer',type_zh:'校园招聘',type_en:'Campus',dept_zh:'研发部',dept_en:'R&D',status:'published'}];
+const APPS=[{name:'陈晨',job_zh:'前端工程师',job_en:'Frontend Engineer',phone:'136****0011',resume:'chenchen_cv.pdf',status:'pending'},{name:'刘洋',job_zh:'嵌入式软件工程师',job_en:'Embedded SW Engineer',phone:'135****0012',resume:'liuyang_cv.pdf',status:'pending'},{name:'赵敏',job_zh:'2026 产品培训生',job_en:'2026 Product Trainee',phone:'134****0013',resume:'zhaomin_cv.pdf',status:'done'}];
+const ADMINS=[{user:'admin',disp:'超级管理员',role_zh:'超级管理员',role_en:'Super Admin',status:'active'},{user:'editor01',disp:'内容编辑',role_zh:'编辑',role_en:'Editor',status:'active'},{user:'editor02',disp:'编辑(停用)',role_zh:'编辑',role_en:'Editor',status:'down'}];
+
+/* 渲染表格 */
+function renderTables(){
+  $('#tblProducts').innerHTML=PRODUCTS.map(p=>`<tr><td class="px-4 py-3 text-sub">${p.id}</td><td class="px-4 py-3 font-medium">${t(p)}</td><td class="px-4 py-3 text-sub">${p.brand}</td><td class="px-4 py-3 text-sub">${lang==='zh'?p.cat_zh:p.cat_en}</td><td class="px-4 py-3 text-sub">¥${p.price}</td><td class="px-4 py-3">${tag(p.status)}</td><td class="px-4 py-3">${act('编辑','Edit')}${act('删除','Delete')}</td></tr>`).join('');
+  $('#tblBrands').innerHTML=BRANDS.map(b=>`<tr><td class="px-4 py-3 font-medium">${t(b)}</td><td class="px-4 py-3">${b.own?(lang==='zh'?'自有':'Owned'):(lang==='zh'?'代理':'Partner')}</td><td class="px-4 py-3 text-sub">${b.n}</td><td class="px-4 py-3">${act('编辑','Edit')}</td></tr>`).join('');
+  $('#tblNews').innerHTML=NEWS.map(n=>`<tr><td class="px-4 py-3 font-medium">${t(n)}</td><td class="px-4 py-3 text-sub">${lang==='zh'?n.cat_zh:n.cat_en}</td><td class="px-4 py-3 text-sub">${n.date}</td><td class="px-4 py-3">${tag(n.status)}</td><td class="px-4 py-3">${act('编辑','Edit')}${act('删除','Delete')}</td></tr>`).join('');
+  $('#tblCases').innerHTML=CASES.map(c=>`<tr><td class="px-4 py-3 font-medium">${t(c)}</td><td class="px-4 py-3 text-sub">${lang==='zh'?c.tag_zh:c.tag_en}</td><td class="px-4 py-3">${tag(c.status)}</td><td class="px-4 py-3">${act('编辑','Edit')}${act('删除','Delete')}</td></tr>`).join('');
+  $('#tblBanners').innerHTML=[1,2,3].map(i=>`<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-card"><div class="h-28 rounded-xl bg-gradient-to-br from-brand-500 to-glow-500 mb-3"></div><p class="text-sm font-medium">Banner 0${i}</p><p class="mt-1 text-xs text-sub">1920×600 · ${lang==='zh'?'已启用':'Active'}</p></div>`).join('');
+  $('#tblInquiries').innerHTML=INQ.map(i=>`<tr><td class="px-4 py-3 font-medium">${i.name}</td><td class="px-4 py-3 text-sub">${i.company}</td><td class="px-4 py-3 text-sub">${lang==='zh'?i.type_zh:i.type_en}</td><td class="px-4 py-3 text-sub">${i.phone}</td><td class="px-4 py-3 text-sub">${i.time}</td><td class="px-4 py-3">${tag(i.status)}</td><td class="px-4 py-3"><span class="text-brand-600 cursor-pointer hover:underline view-inq" data-zh="查看" data-en="View">${lang==='zh'?'查看':'View'}</span></td></tr>`).join('');
+  $('#tblJobs').innerHTML=JOBS.map(j=>`<tr><td class="px-4 py-3 font-medium">${t(j)}</td><td class="px-4 py-3 text-sub">${lang==='zh'?j.type_zh:j.type_en}</td><td class="px-4 py-3 text-sub">${lang==='zh'?j.dept_zh:j.dept_en}</td><td class="px-4 py-3">${tag(j.status)}</td><td class="px-4 py-3">${act('编辑','Edit')}${act('下架','Offline')}</td></tr>`).join('');
+  $('#tblApps').innerHTML=APPS.map(a=>`<tr><td class="px-4 py-3 font-medium">${a.name}</td><td class="px-4 py-3 text-sub">${lang==='zh'?a.job_zh:a.job_en}</td><td class="px-4 py-3 text-sub">${a.phone}</td><td class="px-4 py-3 text-sub"><span class="text-brand-600 cursor-pointer hover:underline" data-zh="${a.resume}" data-en="${a.resume}">${a.resume}</span></td><td class="px-4 py-3">${tag(a.status)}</td><td class="px-4 py-3"><span class="text-brand-600 cursor-pointer hover:underline view-app" data-zh="查看" data-en="View">${lang==='zh'?'查看':'View'}</span></td></tr>`).join('');
+  $('#tblAdmins').innerHTML=ADMINS.map(a=>`<tr><td class="px-4 py-3 font-medium">${a.user}</td><td class="px-4 py-3 text-sub">${a.disp}</td><td class="px-4 py-3">${lang==='zh'?a.role_zh:a.role_en}</td><td class="px-4 py-3">${tag(a.status)}</td><td class="px-4 py-3">${act('编辑','Edit')}${act('停用','Disable')}</td></tr>`).join('');
+}
+
+/* 视图切换 */
+const CRUMB={dashboard:['概览看板','Dashboard'],products:['产品与分类','Products & Categories'],brands:['品牌管理','Brands'],news:['新闻管理','News'],cases:['案例管理','Cases'],pages:['页面管理','Pages'],banners:['轮播图','Banners'],inquiries:['询盘管理','Inquiries'],jobs:['职位管理','Jobs'],applications:['简历投递','Applications'],admins:['用户与权限','Users & Roles']};
+function showView(name){
+  $$('.view').forEach(v=>v.classList.remove('active'));
+  const el=$('#view-'+name); if(el) el.classList.add('active');
+  $$('#sideNav .nav-item').forEach(a=>a.classList.toggle('active',a.dataset.view===name));
+  const c=CRUMB[name]||['','']; $('#crumb').textContent=lang==='zh'?c[0]:c[1];
+}
+document.addEventListener('click',e=>{
+  const nav=e.target.closest('#sideNav [data-view]');
+  if(nav){ e.preventDefault(); showView(nav.dataset.view); return; }
+  const q=e.target.closest('.nav-trigger[data-view]');
+  if(q){ e.preventDefault(); showView(q.dataset.view); }
+});
+
+/* 抽屉 */
+const drawer=$('#drawer'),drawerTitle=$('#drawerTitle'),drawerBody=$('#drawerBody');
+function openDrawer(title,html){ drawerTitle.textContent=title; drawerBody.innerHTML=html; drawer.classList.add('open'); }
+function closeDrawer(){ drawer.classList.remove('open'); }
+$('#drawerClose').addEventListener('click',closeDrawer);
+$('#drawerCancel').addEventListener('click',closeDrawer);
+drawer.addEventListener('click',e=>{ if(e.target===drawer) closeDrawer(); });
+$('#drawerSave').addEventListener('click',()=>{ closeDrawer(); toast(lang==='zh'?'已保存':'Saved'); });
+
+/* 新增产品 / 职位 抽屉 */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.open-drawer');
+  if(b){
+    if(b.dataset.form==='product'){
+      openDrawer(lang==='zh'?'新增产品':'New Product',`
+        <div><label class="block text-sm font-medium mb-1" data-zh="名称（中）" data-en="Name (zh)">名称（中）</label><input class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"></div>
+        <div><label class="block text-sm font-medium mb-1" data-zh="名称（英）" data-en="Name (en)">名称（英）</label><input class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block text-sm font-medium mb-1" data-zh="品牌" data-en="Brand">品牌</label><select class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"><option>枢光</option><option>三星</option><option>罗技</option><option>索尼</option></select></div><div><label class="block text-sm font-medium mb-1" data-zh="分类" data-en="Category">分类</label><select class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"><option>智能手机/平板</option><option>智能穿戴</option><option>网络与存储</option></select></div></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block text-sm font-medium mb-1" data-zh="型号" data-en="Model">型号</label><input class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"></div><div><label class="block text-sm font-medium mb-1" data-zh="参考价" data-en="Price">参考价</label><input type="number" class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"></div></div>
+        <div><label class="block text-sm font-medium mb-1" data-zh="封面图" data-en="Cover">封面图</label><div class="rounded-lg border-2 border-dashed border-slate-300 px-4 py-6 text-center text-sm text-sub cursor-pointer hover:border-brand-500" data-zh="点击上传图片" data-en="Upload image">点击上传图片</div></div>
+        <div><label class="block text-sm font-medium mb-1" data-zh="详情（富文本）" data-en="Detail (rich text)">详情（富文本）</label><div class="min-h-[120px] rounded-lg border border-slate-200 p-3 text-sm text-sub" contenteditable="true" data-zh="在此输入图文详情…" data-en="Type rich text here…">在此输入图文详情…</div></div>
+        <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="rounded border-slate-300"> <span data-zh="首页推荐" data-en="Home recommended">首页推荐</span></label>`);
+    } else if(b.dataset.form==='job'){
+      openDrawer(lang==='zh'?'新增职位':'New Job',`
+        <div><label class="block text-sm font-medium mb-1" data-zh="职位名称（中）" data-en="Title (zh)">职位名称（中）</label><input class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="block text-sm font-medium mb-1" data-zh="类型" data-en="Type">类型</label><select class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"><option>社会招聘</option><option>校园招聘</option></select></div><div><label class="block text-sm font-medium mb-1" data-zh="部门" data-en="Dept">部门</label><input class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"></div></div>
+        <div><label class="block text-sm font-medium mb-1" data-zh="工作地点" data-en="Location">工作地点</label><input class="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-brand-500"></div>
+        <div><label class="block text-sm font-medium mb-1" data-zh="职位描述（富文本）" data-en="Description (rich text)">职位描述（富文本）</label><div class="min-h-[120px] rounded-lg border border-slate-200 p-3 text-sm text-sub" contenteditable="true" data-zh="在此输入职位描述…" data-en="Type description here…">在此输入职位描述…</div></div>`);
+    }
+  }
+  // 询盘查看
+  const vi=e.target.closest('.view-inq');
+  if(vi){ const i=INQ.find(x=>x.name===vi.closest('tr').querySelector('td').textContent); openDrawer(lang==='zh'?'询盘详情':'Inquiry Detail',`<div class="space-y-2 text-sm"><p><b>${lang==='zh'?'姓名':'Name'}：</b>${i.name}</p><p><b>${lang==='zh'?'公司':'Company'}：</b>${i.company}</p><p><b>${lang==='zh'?'类型':'Type'}：</b>${lang==='zh'?i.type_zh:i.type_en}</p><p><b>${lang==='zh'?'电话':'Phone'}：</b>${i.phone}</p><p><b>${lang==='zh'?'时间':'Time'}：</b>${i.time}</p><p><b>${lang==='zh'?'留言':'Message'}：</b>${lang==='zh'?'咨询产品合作事宜。':'Inquiry about product cooperation.'}</p></div><label class="mt-3 flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" class="rounded border-slate-300"> <span data-zh="标记为已处理" data-en="Mark as done">标记为已处理</span></label>`); }
+  // 投递查看
+  const va=e.target.closest('.view-app');
+  if(va){ const a=APPS.find(x=>x.name===va.closest('tr').querySelector('td').textContent); openDrawer(lang==='zh'?'投递详情':'Application Detail',`<div class="space-y-2 text-sm"><p><b>${lang==='zh'?'申请人':'Applicant'}：</b>${a.name}</p><p><b>${lang==='zh'?'职位':'Job'}：</b>${lang==='zh'?a.job_zh:a.job_en}</p><p><b>${lang==='zh'?'电话':'Phone'}：</b>${a.phone}</p><p><b>${lang==='zh'?'简历':'Resume'}：</b><span class="text-brand-600">${a.resume}</span></p></div><div class="mt-3 grid grid-cols-2 gap-2"><button class="rounded-lg border border-slate-200 px-3 py-2 text-sm cursor-pointer hover:bg-slate-50" data-zh="下载简历" data-en="Download">下载简历</button><button class="rounded-lg border border-slate-200 px-3 py-2 text-sm cursor-pointer hover:bg-slate-50" data-zh="标记已处理" data-en="Mark done">标记已处理</button></div>`); }
+});
+
+/* Toast */
+let toastTimer;
+function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1800); }
+
+/* 双语 */
+function applyLang(l){
+  document.documentElement.lang=l==='zh'?'zh-CN':'en';
+  $$('[data-zh][data-en]').forEach(el=>{ el.textContent=l==='zh'?el.dataset.zh:el.dataset.en; });
+  if(l==='zh'){ langLabel.textContent='中'; langLabelEn.textContent='EN'; langLabel.className='text-brand-600 font-semibold'; langLabelEn.className='text-sub'; }
+  else { langLabel.className='text-sub'; langLabelEn.className='text-brand-600 font-semibold'; }
+  renderTables();
+}
+langToggle.addEventListener('click',()=>{ lang=lang==='zh'?'en':'zh'; applyLang(lang); showView(document.querySelector('#sideNav .nav-item.active')?.dataset.view||'dashboard'); });
+
+/* 初始化 */
+renderTables(); applyLang('zh'); showView('dashboard');
+</script>
+</body>
+</html>

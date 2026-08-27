@@ -1,0 +1,107 @@
+/* ============================================================
+   枢光 Hublit · Design Tokens
+   来源：UIUX_枢光Hublit_3C网站.md §4 + prototype-frontend-v2 / prototype-admin-v2
+   用法：@import 或 <link> 引入后，组件统一引用 var(--xxx)，禁止硬编码色值。
+   后台 Ant Design 可通过 ConfigProvider 映射 --brand-500 / --radius / --font-sans。
+   ============================================================ */
+
+:root {
+  /* ---------- 4.1 色彩 ---------- */
+  --brand-50:  #eef4ff;
+  --brand-100: #dbe6ff;
+  --brand-500: #2563eb;   /* 主色 */
+  --brand-600: #1d4ed8;   /* 主色按下/链接 */
+  --brand-700: #1e40af;   /* 深色强调 */
+
+  --glow-400:  #22d3ee;   /* 浅青底 */
+  --glow-500:  #06b6d4;   /* 强调(渐变终点/装饰) */
+
+  --ink:   #0f172a;        /* 主文字 */
+  --sub:   #475569;        /* 次要文字 */
+  --ok:    #16a34a;        /* 成功 */
+  --warn:  #d97706;        /* 警告/待办 */
+  --danger:#dc2626;        /* 错误/删除 */
+  --info:  #2563eb;        /* 信息 */
+
+  --surface: #ffffff;      /* 卡片/表面 */
+  --bg:      #f8fafc;      /* 页面底色 */
+  --border:  #e2e8f0;      /* 描边 */
+  --border-soft: #f1f5f9;  /* 行内分隔 */
+
+  --brand-grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  --brand-text-grad: linear-gradient(135deg, #2563eb, #06b6d4);
+
+  /* 语义状态标签背景(10% 透明) */
+  --ok-bg:    rgba(22,163,74,.10);
+  --warn-bg:  rgba(217,119,6,.10);
+
+  /* ---------- 4.2 字体 ---------- */
+  --font-sans: 'Inter','Sora','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+
+  /* ---------- 4.3 间距/栅格 ---------- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --container: 1280px;   /* max-w-7xl */
+
+  /* ---------- 4.4 圆角/描边/阴影 ---------- */
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  --shadow-nav:  0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  --shadow-card: 0 1px 3px rgba(15,23,42,.08), 0 8px 20px rgba(15,23,42,.05);
+
+  /* z-index 尺度 */
+  --z-nav: 50;
+  --z-mask: 55;
+  --z-drawer: 56;
+  --z-overlay: 60;
+  --z-toast: 70;
+
+  /* ---------- 4.5 焦点环 ---------- */
+  --focus-ring: 3px solid var(--glow-500);
+  --focus-offset: 2px;
+
+  /* ---------- 4.6 动效 ---------- */
+  --dur-fast: .18s;
+  --dur-base: .2s;
+  --dur-slow: .25s;
+  --ease: ease;
+}
+
+/* ---------- 基础工具类（可选，配合组件使用） ---------- */
+.brand-grad { background: var(--brand-grad); }
+.brand-text-grad {
+  background: var(--brand-text-grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.focus-ring:focus-visible {
+  outline: var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-lg);
+}
+.shadow-nav  { box-shadow: var(--shadow-nav); }
+.shadow-card { box-shadow: var(--shadow-card); }
+
+/* 状态标签（后台统一） */
+.tag-ok   { background: var(--ok-bg);   color: var(--ok); }
+.tag-warn { background: var(--warn-bg); color: var(--warn); }
+.tag-muted{ background: var(--border-soft); color: var(--sub); }
+
+/* 骨架屏微光 */
+.skeleton {
+  background: linear-gradient(90deg,#eef2f7 25%,#e2e8f0 37%,#eef2f7 63%);
+  background-size: 400% 100%; animation: hu-sk 1.4s ease infinite;
+}
+@keyframes hu-sk { 0% { background-position: 100% 0 } 100% { background-position: -100% 0 } }
+
+/* 无障碍降级 */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* 后台 Ant Design 主题注入示例（在 ConfigProvider theme.token 中映射下列值）：
+   colorPrimary: #2563eb
+   borderRadius: 8
+   fontFamily: var(--font-sans)
+   colorSuccess: #16a34a / colorWarning: #d97706 / colorError: #dc2626
+*/

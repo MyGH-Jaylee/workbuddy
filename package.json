@@ -1,0 +1,19 @@
+{
+  "name": "hublit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "枢光 Hublit 3C 网站 monorepo（前台官网 + 后台管理 + FastAPI 后端）",
+  "workspaces": [
+    "apps/frontend",
+    "apps/admin",
+    "packages/ui",
+    "packages/api-client"
+  ],
+  "scripts": {
+    "dev:backend": "cd backend && python -m uvicorn app.main:app --reload --port 8000",
+    "dev:frontend": "npm run dev -w @hublit/frontend",
+    "dev:admin": "npm run dev -w @hublit/admin",
+    "build:frontend": "npm run build -w @hublit/frontend",
+    "build:admin": "npm run build -w @hublit/admin"
+  }
+}

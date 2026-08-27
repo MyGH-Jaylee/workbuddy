@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 700" width="680" height="700">
+<style>
+  svg { font-family: sans-serif; }
+  .bg { fill:#ffffff; }
+  .title { font-size:15px; font-weight:700; fill:#0F172A; }
+  .legend { font-size:10px; fill:#475569; }
+  .domA { fill:#2563EB; }
+  .domB { fill:#06B6D4; }
+  .domC { fill:#7C3AED; }
+  .hdtext { fill:#ffffff; font-size:11px; font-weight:700; }
+  .fld { fill:#334155; font-size:9.5px; }
+  .pk  { fill:#9333EA; font-weight:700; }
+  .fk  { fill:#0891B2; font-weight:700; }
+  .edge { fill:none; stroke:#64748B; stroke-width:1.6; }
+  .elabel { fill:#475569; font-size:9px; font-weight:600; }
+</style>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,3 L0,6 Z" fill="#64748B"/></marker></defs>
+<text class="title" x="18" y="14">图 3-1　数据库 E-R 图（枢光 Hublit · 13 张表）</text>
+
+<!-- categories -->
+<g><rect class="bg" x="16" y="18" width="200" height="116" rx="8" stroke="#E2E8F0"/><rect x="18" y="20" width="196" height="22" rx="7" class="domA"/><text class="hdtext" x="116" y="35" text-anchor="middle">categories</text><text class="pk" x="28" y="55">PK id</text><text class="fld" x="28" y="70">slug</text><text class="fld" x="28" y="85">name_zh / name_en</text><text class="fld" x="28" y="100">parent_id</text><text class="fld" x="28" y="115">is_active</text></g>
+<!-- brands -->
+<g><rect class="bg" x="16" y="138" width="200" height="100" rx="8" stroke="#E2E8F0"/><rect x="18" y="140" width="196" height="22" rx="7" class="domA"/><text class="hdtext" x="116" y="155" text-anchor="middle">brands</text><text class="pk" x="28" y="175">PK id</text><text class="fld" x="28" y="190">name_zh / name_en</text><text class="fld" x="28" y="205">logo_url</text><text class="fld" x="28" y="220">is_self_owned</text></g>
+<!-- products -->
+<g><rect class="bg" x="16" y="258" width="200" height="116" rx="8" stroke="#E2E8F0"/><rect x="18" y="260" width="196" height="22" rx="7" class="domA"/><text class="hdtext" x="116" y="275" text-anchor="middle">products</text><text class="pk" x="28" y="295">PK id</text><text class="fk" x="28" y="310">FK category_id</text><text class="fk" x="28" y="325">FK brand_id</text><text class="fld" x="28" y="340">name_zh / sku</text><text class="fld" x="28" y="355">price_ref / status</text></g>
+<!-- product_specs -->
+<g><rect class="bg" x="16" y="378" width="200" height="100" rx="8" stroke="#E2E8F0"/><rect x="18" y="380" width="196" height="22" rx="7" class="domA"/><text class="hdtext" x="116" y="395" text-anchor="middle">product_specs</text><text class="pk" x="28" y="415">PK id</text><text class="fk" x="28" y="430">FK product_id</text><text class="fld" x="28" y="445">name_zh</text><text class="fld" x="28" y="460">value_zh</text></g>
+<!-- inquiries -->
+<g><rect class="bg" x="16" y="498" width="200" height="116" rx="8" stroke="#E2E8F0"/><rect x="18" y="500" width="196" height="22" rx="7" class="domA"/><text class="hdtext" x="116" y="515" text-anchor="middle">inquiries</text><text class="pk" x="28" y="535">PK id</text><text class="fld" x="28" y="550">type</text><text class="fld" x="28" y="565">name / phone</text><text class="fk" x="28" y="580">FK product_id?</text><text class="fld" x="28" y="595">status</text></g>
+
+<!-- news_categories -->
+<g><rect class="bg" x="228" y="18" width="200" height="92" rx="8" stroke="#E2E8F0"/><rect x="230" y="20" width="196" height="22" rx="7" class="domB"/><text class="hdtext" x="328" y="35" text-anchor="middle">news_categories</text><text class="pk" x="240" y="55">PK id</text><text class="fld" x="240" y="70">slug</text><text class="fld" x="240" y="85">name_zh / name_en</text></g>
+<!-- news -->
+<g><rect class="bg" x="228" y="138" width="200" height="100" rx="8" stroke="#E2E8F0"/><rect x="230" y="140" width="196" height="22" rx="7" class="domB"/><text class="hdtext" x="328" y="155" text-anchor="middle">news</text><text class="pk" x="240" y="175">PK id</text><text class="fk" x="240" y="190">FK category_id</text><text class="fld" x="240" y="205">title_zh</text><text class="fld" x="240" y="220">status</text></g>
+<!-- cases -->
+<g><rect class="bg" x="228" y="258" width="200" height="116" rx="8" stroke="#E2E8F0"/><rect x="230" y="260" width="196" height="22" rx="7" class="domB"/><text class="hdtext" x="328" y="275" text-anchor="middle">cases</text><text class="pk" x="240" y="295">PK id</text><text class="fk" x="240" y="310">FK category_id?</text><text class="fld" x="240" y="325">title_zh</text><text class="fld" x="240" y="340">tags</text><text class="fld" x="240" y="355">status</text></g>
+<!-- pages -->
+<g><rect class="bg" x="228" y="378" width="200" height="100" rx="8" stroke="#E2E8F0"/><rect x="230" y="380" width="196" height="22" rx="7" class="domB"/><text class="hdtext" x="328" y="395" text-anchor="middle">pages</text><text class="pk" x="240" y="415">PK id</text><text class="fld" x="240" y="430">slug (about/brand/contact)</text><text class="fld" x="240" y="445">title_zh</text><text class="fld" x="240" y="460">content_zh</text></g>
+<!-- banners -->
+<g><rect class="bg" x="228" y="498" width="200" height="100" rx="8" stroke="#E2E8F0"/><rect x="230" y="500" width="196" height="22" rx="7" class="domB"/><text class="hdtext" x="328" y="515" text-anchor="middle">banners</text><text class="pk" x="240" y="535">PK id</text><text class="fld" x="240" y="550">title</text><text class="fld" x="240" y="565">image_url</text><text class="fld" x="240" y="580">sort_order / is_active</text></g>
+
+<!-- jobs -->
+<g><rect class="bg" x="440" y="18" width="200" height="100" rx="8" stroke="#E2E8F0"/><rect x="442" y="20" width="196" height="22" rx="7" class="domC"/><text class="hdtext" x="540" y="35" text-anchor="middle">jobs</text><text class="pk" x="452" y="55">PK id</text><text class="fld" x="452" y="70">type: social/campus</text><text class="fld" x="452" y="85">title_zh</text><text class="fld" x="452" y="100">status</text></g>
+<!-- applications -->
+<g><rect class="bg" x="440" y="138" width="200" height="116" rx="8" stroke="#E2E8F0"/><rect x="442" y="140" width="196" height="22" rx="7" class="domC"/><text class="hdtext" x="540" y="155" text-anchor="middle">applications</text><text class="pk" x="452" y="175">PK id</text><text class="fk" x="452" y="190">FK job_id</text><text class="fld" x="452" y="205">name / phone</text><text class="fld" x="452" y="220">resume_url</text><text class="fld" x="452" y="235">status</text></g>
+<!-- admins -->
+<g><rect class="bg" x="440" y="258" width="200" height="100" rx="8" stroke="#E2E8F0"/><rect x="442" y="260" width="196" height="22" rx="7" class="domC"/><text class="hdtext" x="540" y="275" text-anchor="middle">admins</text><text class="pk" x="452" y="295">PK id</text><text class="fld" x="452" y="310">username</text><text class="fld" x="452" y="325">password_hash</text><text class="fld" x="452" y="340">role / status</text></g>
+
+<!-- relationships -->
+<path class="edge" d="M18,76 H8 V316 H18" marker-end="url(#ah)"/>
+<path class="edge" d="M116,252 V260" marker-end="url(#ah)"/>
+<path class="edge" d="M116,372 V380" marker-end="url(#ah)"/>
+<path class="edge" d="M214,316 H224 V556 H214" marker-end="url(#ah)"/>
+<path class="edge" d="M328,72 V140" marker-end="url(#ah)"/>
+<path class="edge" d="M540,72 V140" marker-end="url(#ah)"/>
+
+<rect class="bg" x="12" y="191" width="84" height="13" rx="3"/><text class="elabel" x="16" y="201">分类包含 1—N</text>
+<rect class="bg" x="120" y="249" width="80" height="13" rx="3"/><text class="elabel" x="124" y="259">品牌拥有 1—N</text>
+<rect class="bg" x="118" y="369" width="80" height="13" rx="3"/><text class="elabel" x="122" y="379">含规格 1—N</text>
+<rect class="bg" x="226" y="429" width="96" height="13" rx="3"/><text class="elabel" x="230" y="439">被咨询(可选) 1—N</text>
+<rect class="bg" x="332" y="99" width="80" height="13" rx="3"/><text class="elabel" x="336" y="109">分类归属 1—N</text>
+<rect class="bg" x="544" y="99" width="80" height="13" rx="3"/><text class="elabel" x="548" y="109">收到投递 1—N</text>
+
+<!-- legend -->
+<rect class="bg" x="18" y="628" width="644" height="58" rx="8" stroke="#CBD5E1"/>
+<text class="legend" x="28" y="644" font-weight="700">图例</text>
+<rect x="28" y="654" width="12" height="10" rx="2" class="domA"/><text class="legend" x="44" y="663">产品域</text>
+<rect x="110" y="654" width="12" height="10" rx="2" class="domB"/><text class="legend" x="126" y="663">内容域</text>
+<rect x="196" y="654" width="12" height="10" rx="2" class="domC"/><text class="legend" x="212" y="663">招聘/系统域</text>
+<text class="legend" x="320" y="655">PK=主键　FK=外键　?=可空</text>
+<text class="legend" x="320" y="670">外键：products.category_id / brand_id · news.category_id · cases.category_id(可选) · applications.job_id · inquiries.product_id(可选)</text>
+</svg>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>枢光 Hublit · 3C 智能硬件官网原型（导航）</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            50:  '#eef4ff',
+            100: '#dbe6ff',
+            500: '#2563eb',
+            600: '#1d4ed8',
+            700: '#1e40af',
+          },
+          glow: {
+            400: '#22d3ee',
+            500: '#06b6d4',
+          },
+          ink:  '#0f172a',
+          sub:  '#475569',
+        },
+        fontFamily: {
+          sans: ['Inter', 'Sora', '"PingFang SC"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+        },
+        boxShadow: {
+          nav: '0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06)',
+        },
+        maxWidth: {
+          '7xl': '80rem',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter','Sora','PingFang SC','Microsoft YaHei',system-ui,sans-serif; }
+  .brand-grad { background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%); }
+  .brand-text-grad { background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* 下拉动画 */
+  .dd { opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .18s ease, transform .18s ease, visibility .18s; }
+  .group\/nav:hover .dd, .nav-item.open .dd { opacity: 1; visibility: visible; transform: translateY(0); }
+  .nav-link::after { content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:linear-gradient(135deg,#2563eb,#06b6d4); transform:scaleX(0); transform-origin:center; transition:transform .2s ease; }
+  .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform:scaleX(1); }
+  @media (prefers-reduced-motion: reduce){ * { transition: none !important; animation: none !important; } }
+  /* 移动端抽屉 */
+  #mobileMenu { transform: translateX(100%); transition: transform .25s ease; }
+  #mobileMenu.open { transform: translateX(0); }
+  #searchOverlay { opacity:0; visibility:hidden; transition: opacity .2s ease, visibility .2s; }
+  #searchOverlay.open { opacity:1; visibility:visible; }
+  .focus-ring:focus-visible { outline: 3px solid #06b6d4; outline-offset: 2px; border-radius: 6px; }
+</style>
+</head>
+<body class="bg-slate-50 text-ink antialiased">
+
+<!-- ===================== 顶部导航 ===================== -->
+<header id="siteHeader" class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 shadow-nav">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-4">
+
+      <!-- Logo（含 SVG 标志：中枢 + 光） -->
+      <a href="#" class="flex items-center gap-2.5 focus-ring cursor-pointer shrink-0" aria-label="枢光 Hublit 首页">
+        <span class="grid h-9 w-9 place-items-center rounded-xl brand-grad shadow-sm" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3.2" fill="white" stroke="none"/>
+            <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/>
+          </svg>
+        </span>
+        <span class="leading-none">
+          <span class="block text-[17px] font-bold tracking-tight">枢光</span>
+          <span class="block text-[11px] font-semibold tracking-[0.2em] text-sub">HUBLiT</span>
+        </span>
+      </a>
+
+      <!-- 一级导航（桌面） -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="主导航">
+        <!-- 首页（无二级） -->
+        <a href="#home" data-nav="home" class="nav-link relative px-3.5 py-2 text-[15px] font-medium text-ink hover:text-brand-600 cursor-pointer rounded-md focus-ring" aria-current="page" data-zh="首页" data-en="Home">首页</a>
+
+        <!-- 产品 -->
+        <div class="group/nav relative">
+          <button class="nav-link relative flex items-center gap-1 px-3.5 py-2 text-[15px] font-medium text-ink hover:text-brand-600 cursor-pointer rounded-md focus-ring" aria-haspopup="true" aria-expanded="false" data-zh="产品" data-en="Products">
+            产品
+            <svg class="h-4 w-4 opacity-60" viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
+          </button>
+          <div class="dd absolute left-0 top-full pt-3 w-56">
+            <div class="rounded-xl border border-slate-200 bg-white p-2 shadow-nav">
+              <a href="#product-center" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="产品中心" data-en="Product Center">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="产品中心" data-en="Product Center">产品中心</span><span class="block text-xs text-sub" data-zh="全品类 3C 浏览与筛选" data-en="Browse & filter all 3C">全品类 3C 浏览与筛选</span></span>
+              </a>
+              <a href="#cases" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="新案例展示" data-en="Case Studies">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-glow-400/15 text-glow-500" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="新案例展示" data-en="Case Studies">新案例展示</span><span class="block text-xs text-sub" data-zh="行业解决方案与成效" data-en="Solutions & outcomes">行业解决方案与成效</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 新闻 -->
+        <div class="group/nav relative">
+          <button class="nav-link relative flex items-center gap-1 px-3.5 py-2 text-[15px] font-medium text-ink hover:text-brand-600 cursor-pointer rounded-md focus-ring" aria-haspopup="true" aria-expanded="false" data-zh="新闻" data-en="News">
+            新闻
+            <svg class="h-4 w-4 opacity-60" viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
+          </button>
+          <div class="dd absolute left-0 top-full pt-3 w-56">
+            <div class="rounded-xl border border-slate-200 bg-white p-2 shadow-nav">
+              <a href="#news-corp" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="企业新闻" data-en="Company News">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="企业新闻" data-en="Company News">企业新闻</span><span class="block text-xs text-sub" data-zh="公司动态与发布" data-en="Updates & announcements">公司动态与发布</span></span>
+              </a>
+              <a href="#news-ind" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="行业资讯" data-en="Industry Insights">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-glow-400/15 text-glow-500" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="行业资讯" data-en="Industry Insights">行业资讯</span><span class="block text-xs text-sub" data-zh="趋势与深度解读" data-en="Trends & analysis">趋势与深度解读</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 招聘入口 -->
+        <div class="group/nav relative">
+          <button class="nav-link relative flex items-center gap-1 px-3.5 py-2 text-[15px] font-medium text-ink hover:text-brand-600 cursor-pointer rounded-md focus-ring" aria-haspopup="true" aria-expanded="false" data-zh="招聘入口" data-en="Careers">
+            招聘入口
+            <svg class="h-4 w-4 opacity-60" viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
+          </button>
+          <div class="dd absolute left-0 top-full pt-3 w-56">
+            <div class="rounded-xl border border-slate-200 bg-white p-2 shadow-nav">
+              <a href="#job-social" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="社会招聘" data-en="Experienced Hires">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="社会招聘" data-en="Experienced Hires">社会招聘</span><span class="block text-xs text-sub" data-zh="社招职位与投递" data-en="Roles & apply">社招职位与投递</span></span>
+              </a>
+              <a href="#job-campus" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="校园招聘" data-en="Campus Hires">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-glow-400/15 text-glow-500" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-5 9 5-9 5-9-5zM3 9v6l9 5 9-5V9"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="校园招聘" data-en="Campus Hires">校园招聘</span><span class="block text-xs text-sub" data-zh="校招职位与投递" data-en="Grad roles & apply">校招职位与投递</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 关于我们 -->
+        <div class="group/nav relative">
+          <button class="nav-link relative flex items-center gap-1 px-3.5 py-2 text-[15px] font-medium text-ink hover:text-brand-600 cursor-pointer rounded-md focus-ring" aria-haspopup="true" aria-expanded="false" data-zh="关于我们" data-en="About">
+            关于我们
+            <svg class="h-4 w-4 opacity-60" viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 7.5 10 12l4.5-4.5"/></svg>
+          </button>
+          <div class="dd absolute left-0 top-full pt-3 w-60">
+            <div class="rounded-xl border border-slate-200 bg-white p-2 shadow-nav">
+              <a href="#about" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="关于枢光" data-en="About Hublit">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="关于枢光" data-en="About Hublit">关于枢光</span><span class="block text-xs text-sub" data-zh="企业简介与资质" data-en="Profile & credentials">企业简介与资质</span></span>
+              </a>
+              <a href="#brand" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="品牌介绍" data-en="Brands">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-glow-400/15 text-glow-500" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 21l-4.9 2.2.9-5.5-4-3.9 5.5-.8z"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="品牌介绍" data-en="Brands">品牌介绍</span><span class="block text-xs text-sub" data-zh="自有 + 代理品牌矩阵" data-en="Owned & partner brands">自有 + 代理品牌矩阵</span></span>
+              </a>
+              <a href="#contact" class="flex items-start gap-3 rounded-lg px-3 py-2.5 hover:bg-slate-50 cursor-pointer focus-ring" data-zh="联系我们" data-en="Contact Us">
+                <span class="mt-0.5 grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span>
+                <span><span class="block text-sm font-semibold" data-zh="联系我们" data-en="Contact Us">联系我们</span><span class="block text-xs text-sub" data-zh="询盘与合作表单" data-en="Inquiry form">询盘与合作表单</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 右侧：语言切换 + 搜索 + 移动端菜单 -->
+      <div class="flex items-center gap-2">
+        <!-- 语言切换 -->
+        <button id="langToggle" class="focus-ring flex h-9 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-sm font-medium text-sub hover:border-brand-500 hover:text-brand-600 cursor-pointer" aria-label="切换语言">
+          <span class="text-brand-600 font-semibold" id="langLabel">中</span>
+          <span class="text-slate-300">/</span>
+          <span id="langLabelEn" class="text-sub">EN</span>
+        </button>
+        <!-- 搜索图标 -->
+        <button id="searchBtn" class="focus-ring grid h-9 w-9 place-items-center rounded-lg text-ink hover:bg-slate-100 cursor-pointer" aria-label="搜索">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        </button>
+        <!-- 移动端汉堡 -->
+        <button id="menuBtn" class="focus-ring grid h-9 w-9 place-items-center rounded-lg text-ink hover:bg-slate-100 cursor-pointer lg:hidden" aria-label="打开菜单" aria-expanded="false">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 搜索浮层 ===================== -->
+<div id="searchOverlay" class="fixed inset-0 z-[60] flex items-start justify-center bg-ink/40 px-4 pt-24">
+  <div class="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-nav" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="flex items-center gap-3 border-b border-slate-200 pb-3">
+      <svg class="h-5 w-5 text-sub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="searchInput" type="search" class="flex-1 bg-transparent text-base outline-none placeholder:text-slate-400" data-zh="搜索产品、案例、新闻…" data-en="Search products, cases, news…" placeholder="搜索产品、案例、新闻…" />
+      <button id="searchClose" class="focus-ring grid h-8 w-8 place-items-center rounded-lg text-sub hover:bg-slate-100 cursor-pointer" aria-label="关闭搜索">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <p class="px-1 pt-3 text-xs text-sub" data-zh="支持：产品 / 案例 / 新闻（按当前语言检索）" data-en="Covers: Products / Cases / News (by current language)">支持：产品 / 案例 / 新闻（按当前语言检索）</p>
+  </div>
+</div>
+
+<!-- ===================== 移动端抽屉 ===================== -->
+<div id="mobileBackdrop" class="fixed inset-0 z-[55] hidden bg-ink/40 lg:hidden"></div>
+<aside id="mobileMenu" class="fixed right-0 top-0 z-[56] h-full w-80 max-w-[85vw] bg-white shadow-nav lg:hidden" aria-label="移动端导航">
+  <div class="flex h-16 items-center justify-between border-b border-slate-200 px-5">
+    <span class="text-base font-bold">菜单</span>
+    <button id="menuClose" class="focus-ring grid h-9 w-9 place-items-center rounded-lg text-ink hover:bg-slate-100 cursor-pointer" aria-label="关闭菜单">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="px-3 py-3 space-y-1 overflow-y-auto" aria-label="移动端主导航">
+    <a href="#home" class="mobile-link block rounded-lg px-3 py-3 text-[15px] font-medium hover:bg-slate-50 cursor-pointer" data-zh="首页" data-en="Home">首页</a>
+
+    <p class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-sub" data-zh="产品" data-en="Products">产品</p>
+    <a href="#product-center" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="产品中心" data-en="Product Center">产品中心</a>
+    <a href="#cases" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="新案例展示" data-en="Case Studies">新案例展示</a>
+
+    <p class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-sub" data-zh="新闻" data-en="News">新闻</p>
+    <a href="#news-corp" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="企业新闻" data-en="Company News">企业新闻</a>
+    <a href="#news-ind" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="行业资讯" data-en="Industry Insights">行业资讯</a>
+
+    <p class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-sub" data-zh="招聘入口" data-en="Careers">招聘入口</p>
+    <a href="#job-social" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="社会招聘" data-en="Experienced Hires">社会招聘</a>
+    <a href="#job-campus" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="校园招聘" data-en="Campus Hires">校园招聘</a>
+
+    <p class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-sub" data-zh="关于我们" data-en="About">关于我们</p>
+    <a href="#about" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="关于枢光" data-en="About Hublit">关于枢光</a>
+    <a href="#brand" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="品牌介绍" data-en="Brands">品牌介绍</a>
+    <a href="#contact" class="mobile-link block rounded-lg px-3 py-2.5 text-[15px] hover:bg-slate-50 cursor-pointer" data-zh="联系我们" data-en="Contact Us">联系我们</a>
+  </nav>
+</aside>
+
+<!-- ===================== 首页脚手架（给导航以真实语境） ===================== -->
+<main>
+  <!-- Hero / Banner 占位 -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="brand-grad">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-medium text-white" data-zh="万物之中枢，连接以光" data-en="The hub of everything, connected by light">万物之中枢，连接以光</p>
+        <h1 class="max-w-2xl text-4xl sm:text-5xl font-bold leading-tight text-white" data-zh="枢光 Hublit · 智能硬件与数码 3C 平台" data-en="Hublit · Smart Hardware & 3C Platform">枢光 Hublit · 智能硬件与数码 3C 平台</h1>
+        <p class="mt-5 max-w-xl text-lg text-white/85" data-zh="自有品牌与全球代理品牌一体呈现，承接产品咨询与招商加盟线索。" data-en="Owned and partner 3C brands in one place — inquiry & franchise leads, unified.">自有品牌与全球代理品牌一体呈现，承接产品咨询与招商加盟线索。</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#product-center" class="cursor-pointer rounded-xl bg-white px-5 py-3 text-[15px] font-semibold text-brand-700 hover:bg-slate-50 focus-ring" data-zh="浏览产品" data-en="Browse Products">浏览产品</a>
+          <a href="#contact" class="cursor-pointer rounded-xl border border-white/40 px-5 py-3 text-[15px] font-semibold text-white hover:bg-white/10 focus-ring" data-zh="联系我们" data-en="Contact Us">联系我们</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 推荐产品区块占位 -->
+  <section id="product-center" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <div class="mb-8 flex items-end justify-between">
+      <div>
+        <h2 class="text-2xl font-bold" data-zh="推荐产品" data-en="Featured Products">推荐产品</h2>
+        <p class="mt-1 text-sub" data-zh="后台标记「首页推荐」的产品" data-en="Products flagged “home recommended”">后台标记「首页推荐」的产品</p>
+      </div>
+      <a href="#" class="text-brand-600 font-medium cursor-pointer focus-ring" data-zh="查看产品中心 →" data-en="View all →">查看产品中心 →</a>
+    </div>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <!-- 占位卡片 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 h-32 rounded-xl bg-slate-100"></div>
+        <p class="text-xs text-sub">智能手机 / 平板</p>
+        <p class="mt-1 font-semibold" data-zh="示例产品 A" data-en="Sample Product A">示例产品 A</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 h-32 rounded-xl bg-slate-100"></div>
+        <p class="text-xs text-sub">智能穿戴</p>
+        <p class="mt-1 font-semibold" data-zh="示例产品 B" data-en="Sample Product B">示例产品 B</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 h-32 rounded-xl bg-slate-100"></div>
+        <p class="text-xs text-sub">智能家居 IoT</p>
+        <p class="mt-1 font-semibold" data-zh="示例产品 C" data-en="Sample Product C">示例产品 C</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 h-32 rounded-xl bg-slate-100"></div>
+        <p class="text-xs text-sub">影音娱乐</p>
+        <p class="mt-1 font-semibold" data-zh="示例产品 D" data-en="Sample Product D">示例产品 D</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 其余锚点占位（保证移动端/桌面链接可跳转） -->
+  <section id="cases" class="bg-white border-y border-slate-200"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16"><h2 class="text-2xl font-bold" data-zh="新案例展示" data-en="Case Studies">新案例展示</h2><p class="mt-2 text-sub" data-zh="行业解决方案与成效（位于「产品」二级导航下）。" data-en="Industry solutions & outcomes (under “Products”).">行业解决方案与成效（位于「产品」二级导航下）。</p></div></section>
+  <section id="news-corp" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16"><h2 class="text-2xl font-bold" data-zh="企业新闻" data-en="Company News">企业新闻</h2><p class="mt-2 text-sub" data-zh="公司动态与发布。" data-en="Company updates & announcements.">公司动态与发布。</p></div></section>
+  <section id="news-ind" class="bg-white border-y border-slate-200"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16"><h2 class="text-2xl font-bold" data-zh="行业资讯" data-en="Industry Insights">行业资讯</h2><p class="mt-2 text-sub" data-zh="趋势与深度解读。" data-en="Trends & analysis.">趋势与深度解读。</p></div></section>
+  <section id="job-social" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16"><h2 class="text-2xl font-bold" data-zh="社会招聘" data-en="Experienced Hires">社会招聘</h2><p class="mt-2 text-sub" data-zh="社招职位列表与在线投递。" data-en="Experienced roles & online apply.">社招职位列表与在线投递。</p></div></section>
+  <section id="job-campus" class="bg-white border-y border-slate-200"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16"><h2 class="text-2xl font-bold" data-zh="校园招聘" data-en="Campus Hires">校园招聘</h2><p class="mt-2 text-sub" data-zh="校招职位列表与在线投递。" data-en="Campus roles & online apply.">校招职位列表与在线投递。</p></div></section>
+  <section id="about" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16"><h2 class="text-2xl font-bold" data-zh="关于枢光" data-en="About Hublit">关于枢光</h2><p class="mt-2 text-sub" data-zh="企业简介、工厂/生产线、荣誉资质（CMS 维护）。" data-en="Profile, factory, credentials (CMS).">企业简介、工厂/生产线、荣誉资质（CMS 维护）。</p></div></section>
+  <section id="brand" class="bg-white border-y border-slate-200"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16"><h2 class="text-2xl font-bold" data-zh="品牌介绍" data-en="Brands">品牌介绍</h2><p class="mt-2 text-sub" data-zh="品牌故事与自有 + 代理品牌矩阵。" data-en="Brand story & owned + partner matrix.">品牌故事与自有 + 代理品牌矩阵。</p></div></section>
+  <section id="contact" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16"><h2 class="text-2xl font-bold" data-zh="联系我们" data-en="Contact Us">联系我们</h2><p class="mt-2 text-sub" data-zh="地址/电话/邮箱与询盘表单（即 PRD 4.9）。" data-en="Address / phone / email & inquiry form (PRD 4.9).">地址/电话/邮箱与询盘表单（即 PRD 4.9）。</p></div></section>
+</main>
+
+<footer class="bg-ink text-slate-300">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <p class="font-semibold text-white" data-zh="枢光 Hublit" data-en="Hublit">枢光 Hublit</p>
+    <p class="mt-2 text-sm" data-zh="万物之中枢，连接以光 · 智能硬件与数码 3C 平台" data-en="The hub of everything, connected by light · Smart hardware & 3C">万物之中枢，连接以光 · 智能硬件与数码 3C 平台</p>
+    <p class="mt-4 text-xs text-slate-500" data-zh="© 2026 枢光 Hublit · 备案号占位" data-en="© 2026 Hublit · ICP placeholder">© 2026 枢光 Hublit · 备案号占位</p>
+  </div>
+</footer>
+
+<script>
+  // ===== 双语切换（中/EN） =====
+  let lang = 'zh';
+  const langToggle = document.getElementById('langToggle');
+  const langLabel = document.getElementById('langLabel');
+  const langLabelEn = document.getElementById('langLabelEn');
+  function applyLang(l){
+    document.documentElement.lang = (l === 'zh') ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(el=>{
+      el.textContent = (l === 'zh') ? el.dataset.zh : el.dataset.en;
+    });
+    // 语言切换按钮高亮
+    if(l === 'zh'){ langLabel.textContent='中'; langLabelEn.textContent='EN'; langLabel.className='text-brand-600 font-semibold'; langLabelEn.className='text-sub'; }
+    else { langLabel.textContent='中'; langLabelEn.textContent='EN'; langLabel.className='text-sub'; langLabelEn.className='text-brand-600 font-semibold'; }
+  }
+  langToggle.addEventListener('click', ()=>{ lang = (lang==='zh')?'en':'zh'; applyLang(lang); });
+  applyLang('zh');
+
+  // ===== 搜索浮层 =====
+  const searchBtn = document.getElementById('searchBtn');
+  const searchOverlay = document.getElementById('searchOverlay');
+  const searchClose = document.getElementById('searchClose');
+  const searchInput = document.getElementById('searchInput');
+  function openSearch(){ searchOverlay.classList.add('open'); setTimeout(()=>searchInput.focus(),50); }
+  function closeSearch(){ searchOverlay.classList.remove('open'); }
+  searchBtn.addEventListener('click', openSearch);
+  searchClose.addEventListener('click', closeSearch);
+  searchOverlay.addEventListener('click', (e)=>{ if(e.target===searchOverlay) closeSearch(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeSearch(); });
+
+  // ===== 移动端抽屉 =====
+  const menuBtn = document.getElementById('menuBtn');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileBackdrop = document.getElementById('mobileBackdrop');
+  function openMenu(){ mobileMenu.classList.add('open'); mobileBackdrop.classList.remove('hidden'); menuBtn.setAttribute('aria-expanded','true'); }
+  function closeMenu(){ mobileMenu.classList.remove('open'); mobileBackdrop.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  mobileBackdrop.addEventListener('click', closeMenu);
+  document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click', closeMenu));
+
+  // ===== 桌面下拉：键盘可达 + 点击切换（无障碍） =====
+  document.querySelectorAll('.group\\/nav > button').forEach(btn=>{
+    const item = btn.parentElement;
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.group\\/nav').forEach(g=>g.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+    btn.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape'){ item.classList.remove('open'); btn.blur(); }
+    });
+  });
+  document.addEventListener('click', (e)=>{
+    if(!e.target.closest('.group\\/nav')) document.querySelectorAll('.group\\/nav').forEach(g=>g.classList.remove('open'));
+  });
+
+  // 当前导航高亮（滚动到对应区块）
+  const navMap = { '#home':'home', '#product-center':'product', '#cases':'product', '#news-corp':'news', '#news-ind':'news', '#job-social':'careers', '#job-campus':'careers', '#about':'about', '#brand':'about', '#contact':'about' };
+</script>
+</body>
+</html>

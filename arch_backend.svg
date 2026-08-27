@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400">
+<style>
+  svg { font-family: sans-serif; }
+  .title { font-size:15px; font-weight:700; fill:#0F172A; }
+  .layer { fill:#F1F5F9; stroke:#94A3B8; stroke-width:1.4; }
+  .layert { fill:#0F172A; font-size:11px; font-weight:700; }
+  .chip { fill:#EFF6FF; stroke:#2563EB; stroke-width:1; }
+  .chipt { fill:#1E3A8A; font-size:9.5px; }
+  .edge { fill:none; stroke:#64748B; stroke-width:1.6; }
+</style>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,3 L0,6 Z" fill="#64748B"/></marker></defs>
+<text class="title" x="18" y="14">图 2-3　后台系统模块图（管理系统）</text>
+
+<!-- L1 接口层 -->
+<rect class="layer" x="18" y="24" width="644" height="104" rx="8"/>
+<text class="layert" x="30" y="42">接口层（FastAPI Router）</text>
+<rect class="chip" x="30" y="56" width="618" height="20" rx="5"/><text class="chipt" x="38" y="70"><tspan font-weight="700">公开 API  /api/v1</tspan>　banners · categories · brands · products · news · cases · search · inquiries · jobs · applications · pages</text>
+<rect class="chip" x="30" y="82" width="618" height="20" rx="5"/><text class="chipt" x="38" y="96"><tspan font-weight="700">管理 API  /api/v1/admin（JWT 中间件预留）</tspan>　categories · brands · products · news · cases · pages · banners · inquiries · jobs · applications · admins · upload</text>
+
+<!-- L2 服务层 -->
+<rect class="layer" x="18" y="144" width="644" height="64" rx="8"/>
+<text class="layert" x="30" y="162">服务层（services）</text>
+<rect class="chip" x="30" y="176" width="618" height="20" rx="5"/><text class="chipt" x="38" y="190"><tspan font-weight="700">业务逻辑</tspan>　校验 / 搜索聚合 / 文件落盘 / 双语字段解析 / 分页</text>
+
+<!-- L3 数据访问层 -->
+<rect class="layer" x="18" y="224" width="644" height="64" rx="8"/>
+<text class="layert" x="30" y="242">数据访问层（models · SQLAlchemy 2.0）</text>
+<rect class="chip" x="30" y="256" width="618" height="20" rx="5"/><text class="chipt" x="38" y="270"><tspan font-weight="700">ORM 映射</tspan>　13 张表 ORM + 关系（FK）</text>
+
+<!-- L4 数据层 -->
+<rect class="layer" x="18" y="304" width="644" height="64" rx="8"/>
+<text class="layert" x="30" y="322">数据层</text>
+<rect class="chip" x="30" y="336" width="618" height="20" rx="5"/><text class="chipt" x="38" y="350"><tspan font-weight="700">SQLite  hublit.db</tspan>　uploads/ 静态资源（图片 + 简历，生产预留对象存储）</text>
+
+<!-- arrows -->
+<path class="edge" d="M350,128 V142" marker-end="url(#ah)"/>
+<path class="edge" d="M350,208 V222" marker-end="url(#ah)"/>
+<path class="edge" d="M350,288 V302" marker-end="url(#ah)"/>
+</svg>

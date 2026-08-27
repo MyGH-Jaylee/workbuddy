@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  站点地图（M5 SEO 占位）。
+  部署时请将下方的 BASE_URL 替换为正式域名（如 https://www.hublit.com），
+  并由后端或 CI 在内容变更后重新生成 lastmod。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.hublit.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.hublit.com/products</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.hublit.com/cases</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.hublit.com/news</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.hublit.com/recruit</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.hublit.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.hublit.com/brands</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.hublit.com/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>
